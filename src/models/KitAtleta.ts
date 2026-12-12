@@ -1,6 +1,7 @@
+import type { IRetiradaKit } from "../interfaces/IRetiradaKit.js";
 import { randomUUID } from "node:crypto";
 
-export default class KitAtleta {
+export default class KitAtleta implements IRetiradaKit {
     id: string;
     retirado: boolean;
 
