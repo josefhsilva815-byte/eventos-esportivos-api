@@ -6,8 +6,8 @@ export default class Inscricao implements IInscricao {
     id: string;
     status: StatusInscricao;
 
-    constructor(status: StatusInscricao) {
-        this.id = randomUUID();
+    constructor(id: string | undefined | null, status: StatusInscricao) {
+        this.id = id ?? randomUUID();
         this.status = status;
     }
 
