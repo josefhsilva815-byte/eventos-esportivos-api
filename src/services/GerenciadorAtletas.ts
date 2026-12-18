@@ -26,23 +26,17 @@ export default class GerenciadorAtletas {
         nome: string
     ): void {
         const atleta = this.#atletas.find(a => a.id === id);
-
         if (!atleta) throw new Error("Atleta não encontrado");
-
         atleta.nome = nome ?? atleta.nome;
         atleta.cpf = cpf ?? atleta.cpf;
         atleta.usuarioId = usuarioId ?? atleta.usuarioId;
-
         this.repository.saveFile(this.#atletas);
     }
 
     deletar(id: string) {
         const atleta = this.#atletas.findIndex(a => a.id === id);
-
         if (!atleta) throw new Error("Atleta não encontrado");
-
         this.#atletas.splice(atleta, 1);
-
         this.repository.saveFile(this.#atletas);
     }
 }

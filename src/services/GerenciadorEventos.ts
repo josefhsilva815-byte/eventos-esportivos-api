@@ -25,22 +25,16 @@ export default class GerenciadorEventos {
         data: Date
     ): void {
         const evento = this.#eventos.find(e => e.id === id);
-
         if (!evento) throw new Error("Evento não encontrado");
-
         evento.nome = nome ?? evento.nome;
         evento.dataHora = data ?? evento.dataHora;
-
         this.repository.saveFile(this.#eventos);
     }
 
     deletar(id: string) {
         const evento = this.#eventos.findIndex(e => e.id === id);
-
         if (evento === -1) throw new Error("Evento não encontrado");
-
         this.#eventos.splice(evento, 1);
-
         this.repository.saveFile(this.#eventos);
     }
 }

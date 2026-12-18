@@ -3,12 +3,17 @@ import { randomUUID } from "node:crypto";
 
 export default class KitAtleta implements IRetiradaKit {
     id: string;
+    inscricaoId: string;
     retirado: boolean;
 
-    constructor(retirado: boolean) {
+    constructor(inscricaoId: string) {
         this.id = randomUUID();
-        this.retirado = retirado;
+        this.inscricaoId = inscricaoId;
+        this.retirado = false;
     }
 
-    registrarRetirada(): void { }
+    registrarRetirada(): void {
+        if (this.retirado) throw new Error("O kit já foi retirado");
+        this.retirado = true;
+    }
 }

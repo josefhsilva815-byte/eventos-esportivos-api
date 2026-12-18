@@ -12,7 +12,7 @@ export default class Repository<T> {
             )
         };
     }
-
+    
     readFile(): T[] {
         const file = fs.readFileSync(this.filepath, "utf-8");
         return JSON.parse(file) as T[]
